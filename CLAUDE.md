@@ -44,3 +44,12 @@ Use Conventional Commits:
 - test: add or update tests
 
 Use lowercase commit descriptions and keep commits focused.
+
+## FE-03 Project-Specific Rules
+
+1. All forms must use a shared Zod schema with React Hook Form. Do not duplicate validation rules inside individual components.
+2. Every form input must have an associated label, accessible validation feedback, and appropriate aria-invalid and aria-describedby attributes.
+3. Form validation errors must use accessible announcements: role="alert" for errors and role="status" for success messages.
+4. Every interactive form must have React Testing Library tests for valid input, invalid input, and important edge cases.
+5. Run npm test, npm run lint, and npm run build before committing frontend feature changes.
+6. Never claim that a form saves data to a server unless a real persistence API has been implemented.
