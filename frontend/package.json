@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.114",
+    "@ai-sdk/openai": "^4.0.130",
     "@ai-sdk/react": "^4.0.195",
     "ai": "^7.1.0",
     "lucide-react": "^1.88.0",

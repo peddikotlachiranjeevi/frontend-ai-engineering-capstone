@@ -1,20 +1,24 @@
 ﻿import { createAnthropic } from "@ai-sdk/anthropic";
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import { createOpenAI } from "@ai-sdk/openai";
+import {
+  convertToModelMessages,
+  isStepCount,
+  streamText,
+} from "ai";
+import type { AppUIMessage } from "@/lib/chat-types";
 import {
   CHAT_MODEL_ID,
   CHAT_SYSTEM_PROMPT,
 } from "@/lib/ai-config";
-
+import { scoreProjectReadinessTool } from "@/lib/tools/project-readiness";
 
 export async function POST(request: Request) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const openRouterKey = process.env.OPENROUTER_API_KEY;
+  const anthropicKey = process.env.ANTHROPIC_API_KEY;
 
-  if (!apiKey) {
+  if (!openRouterKey && !anthropicKey) {
     return Response.json(
-      {
-        error:
-          "Anthropic API key is missing. Configure ANTHROPIC_API_KEY in frontend/.env.local.",
-      },
+      { error: "Configure OPENROUTER_API_KEY or ANTHROPIC_API_KEY in .env.local." },
       { status: 503 }
     );
   }
@@ -39,7 +43,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const messages = body.messages as UIMessage[];
+  const messages = body.messages as AppUIMessage[];
 
   if (messages.length === 0 || messages.length > 40) {
     return Response.json(
@@ -75,13 +79,26 @@ export async function POST(request: Request) {
   }
 
   try {
-    const anthropic = createAnthropic({ apiKey });
+    const model = openRouterKey
+      ? createOpenAI({
+          apiKey: openRouterKey,
+          baseURL: "https://openrouter.ai/api/v1",
+          headers: {
+            "HTTP-Referer": "http://localhost:3000",
+            "X-Title": "Frontend AI Engineering FE-07",
+          },
+        }).chat(process.env.OPENROUTER_MODEL?.trim() || "openrouter/free")
+      : createAnthropic({ apiKey: anthropicKey! })(CHAT_MODEL_ID);
 
     const result = streamText({
-      model: anthropic(CHAT_MODEL_ID),
+      model,
       system: CHAT_SYSTEM_PROMPT,
       messages: await convertToModelMessages(messages),
-      maxOutputTokens: 1200,
+      tools: {
+        scoreProjectReadiness: scoreProjectReadinessTool,
+      },
+      stopWhen: isStepCount(4),
+      maxOutputTokens: 1600,
       abortSignal: request.signal,
       onError({ error }) {
         console.error("AI streaming error:", error);
@@ -98,4 +115,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

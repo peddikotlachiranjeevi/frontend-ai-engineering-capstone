@@ -32,3 +32,37 @@ Still ahead:
 - Installed dependencies
 - Pages, components, and product features
 - Setup and run instructions (these will be added once the application exists)
+
+## FE-07 – Tool Results and Structured Output
+
+### Server tool: `scoreProjectReadiness`
+
+**Definition:** `frontend/src/lib/tools/project-readiness.ts`
+
+**Schema:** `frontend/src/lib/tools/project-readiness-schema.ts`
+
+**Purpose:** Evaluate a software project's delivery readiness using a transparent checklist.
+
+**Input contract (Zod):**
+- `projectName`: string, 2–60 characters.
+- `projectSummary`: string, 20–500 characters.
+- `completedMilestones`: integer from 0 to 5.
+- `hasAutomatedTests`: boolean.
+- `hasReadme`: boolean.
+- `hasPublicDeployment`: boolean.
+- `simulateFailure`: optional boolean, used only for the deliberate error demonstration.
+
+**Return shape:**
+- `projectName`: evaluated project name.
+- `score`: integer from 0 to 100.
+- `readiness`: Ready for review, Nearly ready, or Needs more work.
+- `summary`: explanation of the checklist score.
+- `checks`: named checks with passed or attention status and details.
+- `recommendations`: actionable next steps.
+
+**Execution:** The server validates the tool input with Zod, calculates a deterministic checklist score, validates the result, and returns structured data. The score is an estimate based on supplied evidence, not a code audit.
+
+**UI lifecycle:** The chat renders `input-streaming`, `input-available`, `output-available`, and `output-error` as separate visual states. Successful output is rendered as a project readiness score card. Failed execution displays a dedicated error state.
+
+**Error testing:** Set `simulateFailure` to true only when explicitly testing the designed tool failure state.
+

@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import { useChat } from "@ai-sdk/react";
-import type { UIMessage } from "ai";
+import type { AppUIMessage } from "@/lib/chat-types";
+import { ProjectReadinessToolCard } from "./project-readiness-tool-card";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -17,9 +18,9 @@ import {
   Wifi,
 } from "lucide-react";
 
-const STORAGE_KEY = "fe06-streaming-chat";
+const STORAGE_KEY = "fe07-tool-results";
 
-function isSavedMessageList(value: unknown): value is UIMessage[] {
+function isSavedMessageList(value: unknown): value is AppUIMessage[] {
   if (!Array.isArray(value)) return false;
 
   return value.every(
@@ -44,7 +45,7 @@ export default function ChatInterface() {
     error,
     setMessages,
     clearError,
-  } = useChat();
+  } = useChat<AppUIMessage>();
 
   const [input, setInput] = useState("");
   const [restored, setRestored] = useState(false);
@@ -62,7 +63,14 @@ export default function ChatInterface() {
       (part) => part.type === "text" && part.text.length > 0
     );
 
-  const showThinking = isBusy && !assistantHasText;
+  const assistantHasToolPart =
+    lastMessage?.role === "assistant" &&
+    lastMessage.parts.some(
+      (part) => part.type === "tool-scoreProjectReadiness"
+    );
+
+  const showThinking =
+    isBusy && !assistantHasText && !assistantHasToolPart;
 
   // Restore the conversation after the client has mounted.
   useEffect(() => {
@@ -288,16 +296,29 @@ export default function ChatInterface() {
                   {message.role === "assistant" && <Sparkles size={12} />}
                 </div>
 
-                {message.parts.map((part, index) =>
-                  part.type === "text" ? (
-                    <p
-                      key={`${message.id}-${index}`}
-                      className="whitespace-pre-wrap break-words text-sm leading-7"
-                    >
-                      {part.text}
-                    </p>
-                  ) : null
-                )}
+                {message.parts.map((part, index) => {
+                  if (part.type === "text") {
+                    return (
+                      <p
+                        key={`${message.id}-${index}`}
+                        className="whitespace-pre-wrap break-words text-sm leading-7"
+                      >
+                        {part.text}
+                      </p>
+                    );
+                  }
+
+                  if (part.type === "tool-scoreProjectReadiness") {
+                    return (
+                      <ProjectReadinessToolCard
+                        key={part.toolCallId}
+                        part={part}
+                      />
+                    );
+                  }
+
+                  return null;
+                })}
               </div>
             </article>
           ))}
@@ -399,3 +420,4 @@ export default function ChatInterface() {
     </main>
   );
 }
+
