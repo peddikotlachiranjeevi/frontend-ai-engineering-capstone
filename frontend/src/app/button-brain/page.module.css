@@ -1,0 +1,319 @@
+.page {
+  min-height: 100vh;
+  padding: 28px 26px 36px;
+  overflow: hidden;
+  color: #182238;
+  background:
+    radial-gradient(ellipse at 85% 8%, rgb(210 220 255 / 60%), transparent 34rem),
+    linear-gradient(145deg, #f8faff 0%, #f1f4fa 55%, #f8f9fc 100%);
+}
+
+.shell {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 0 52px;
+}
+
+.backLink {
+  color: #58647b;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.backLink:hover {
+  color: #243b78;
+}
+
+.headerTag,
+.eyebrow,
+.cardNumber {
+  color: #66728b;
+  font-size: 0.71rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.hero {
+  max-width: 850px;
+  padding: 16px 0 54px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #172238;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  font-weight: 780;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.hero h1 span {
+  color: #596ed1;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 25px 0 30px;
+  color: #65718a;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.stateTrack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.stateTrack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e0e5ef;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 70%);
+  color: #4f5d77;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.stateTrack li span {
+  color: #8792aa;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.playground {
+  padding: 30px;
+  border: 1px solid #e1e6f0;
+  border-radius: 25px;
+  background: rgb(255 255 255 / 84%);
+  box-shadow: 0 22px 70px rgb(33 49 89 / 7%);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading .eyebrow {
+  margin-bottom: 9px;
+}
+
+.sectionHeading h2,
+.notesIntro h2 {
+  margin: 0;
+  color: #1b2740;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  letter-spacing: -0.045em;
+}
+
+.hint {
+  margin: 0 0 4px;
+  color: #8791a5;
+  font-size: 0.8rem;
+}
+
+.demoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.demoCard {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid #e7ebf3;
+  border-radius: 19px;
+  background: #ffffff;
+}
+
+.cardNumber {
+  font-size: 0.64rem;
+}
+
+.demoCard h3 {
+  margin: 0 0 9px;
+  color: #23304a;
+  font-size: 1.17rem;
+  letter-spacing: -0.035em;
+}
+
+.demoCard p {
+  margin: 0;
+  color: #778198;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.buttonArea {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: auto;
+}
+
+.cardFoot {
+  color: #9aa3b5;
+  font-size: 0.72rem;
+}
+
+.disabledCard {
+  background: #f9fafc;
+}
+
+.motionNotes {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  gap: 26px;
+  padding: 48px 4px 40px;
+}
+
+.notesIntro .eyebrow {
+  margin-bottom: 10px;
+}
+
+.notesIntro h2 {
+  max-width: 230px;
+  line-height: 1.15;
+}
+
+.notesIntro > p:last-child,
+.note p {
+  color: #7a8599;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.notesIntro > p:last-child {
+  max-width: 260px;
+  margin: 13px 0 0;
+}
+
+.note {
+  padding-top: 3px;
+}
+
+.note strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #596ed1;
+  font-size: 1.7rem;
+  letter-spacing: -0.06em;
+}
+
+.note span {
+  color: #35425c;
+  font-size: 0.83rem;
+  font-weight: 750;
+}
+
+.note p {
+  margin: 9px 0 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 0;
+  border-top: 1px solid #e1e6ef;
+  color: #929bad;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 850px) {
+  .demoGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .disabledCard {
+    grid-column: 1 / -1;
+  }
+
+  .motionNotes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 20px 16px 28px;
+  }
+
+  .header {
+    padding-bottom: 34px;
+  }
+
+  .headerTag {
+    font-size: 0.59rem;
+  }
+
+  .hero {
+    padding-bottom: 38px;
+  }
+
+  .intro {
+    font-size: 0.98rem;
+  }
+
+  .playground {
+    padding: 19px;
+    border-radius: 20px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .demoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .disabledCard {
+    grid-column: auto;
+  }
+
+  .demoCard {
+    min-height: 270px;
+  }
+
+  .motionNotes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 38px;
+  }
+
+  .notesIntro h2 {
+    max-width: none;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}

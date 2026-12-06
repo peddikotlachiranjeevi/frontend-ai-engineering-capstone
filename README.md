@@ -66,3 +66,11 @@ Still ahead:
 
 **Error testing:** Set `simulateFailure` to true only when explicitly testing the designed tool failure state.
 
+
+## FE-AA1 - Buttons with a Brain
+
+Demo route: `/button-brain`
+
+The reusable stateful action button demonstrates idle, hover/focus, loading, success, error, and disabled states. The demo includes repeatable success and failure triggers.
+
+Motion choices: hover and press use a 180ms cubic-bezier transform; label and state-color changes use 220ms opacity transitions; the loading ring rotates over 800ms; error feedback uses one 320ms shake. Terminal feedback remains visible for 1.55 seconds before returning to idle. The button keeps a stable footprint and avoids width/layout animation. Under `prefers-reduced-motion`, movement and rotation are removed while state labels, status colors, and accessible announcements remain.
