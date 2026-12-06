@@ -1,0 +1,302 @@
+.page {
+  min-height: 100svh;
+  background: #060918;
+  color: #f5f7ff;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 30px clamp(22px, 6vw, 88px) 25px;
+  background:
+    radial-gradient(ellipse at 78% 22%, rgb(54 76 180 / 42%), transparent 42%),
+    radial-gradient(ellipse at 24% 78%, rgb(64 35 145 / 38%), transparent 44%),
+    linear-gradient(135deg, #080d20, #10102b 54%, #061321);
+}
+
+.shaderCanvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(4 8 23 / 78%) 0%, rgb(4 8 23 / 32%) 58%, rgb(4 8 23 / 12%) 100%),
+    linear-gradient(0deg, rgb(4 8 23 / 64%), transparent 30%, transparent 76%, rgb(4 8 23 / 35%));
+}
+
+.nav,
+.content,
+.bottomBar {
+  position: relative;
+  z-index: 2;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5f7ff;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(206 218 255 / 38%);
+  border-radius: 13px;
+  background: rgb(255 255 255 / 8%);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.brandName {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLinks a {
+  color: #e0e6fa;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navLinks a:hover {
+  color: #9ef4e4;
+}
+
+.content {
+  width: min(850px, 100%);
+  margin: auto 0;
+  padding: 90px 0 100px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 25px;
+  color: #c1cbed;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #77f0d2;
+  box-shadow: 0 0 16px rgb(119 240 210 / 85%);
+}
+
+.content h1 {
+  margin: 0;
+  color: #fbfcff;
+  font-size: clamp(3.1rem, 8.5vw, 7.3rem);
+  font-weight: 760;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.content h1 span {
+  color: #b5c5ff;
+  text-shadow: 0 0 42px rgb(131 156 255 / 24%);
+}
+
+.intro {
+  max-width: 590px;
+  margin: 28px 0 0;
+  color: #e0e6f5;
+  font-size: clamp(0.98rem, 1.6vw, 1.13rem);
+  line-height: 1.85;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-top: 34px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 21px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.primaryAction {
+  background: #f2f5ff;
+  color: #10152b;
+}
+
+.primaryAction:hover {
+  transform: translateY(-2px);
+  background: #c9f8ed;
+}
+
+.secondaryAction {
+  border-color: rgb(216 226 255 / 38%);
+  background: rgb(255 255 255 / 7%);
+  color: #f3f5ff;
+}
+
+.secondaryAction:hover {
+  transform: translateY(-2px);
+  border-color: rgb(216 226 255 / 75%);
+  background: rgb(255 255 255 / 13%);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.navLinks a:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #9ef4e4;
+  outline-offset: 4px;
+}
+
+.bottomBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgb(214 225 255 / 23%);
+  padding-top: 20px;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 4vw, 54px);
+}
+
+.features > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e0e6f5;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.featureNumber {
+  color: #9ef4e4;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.66rem;
+}
+
+.hint {
+  color: #c5cfe7;
+  font-size: 0.59rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-align: right;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: 100svh;
+    padding: 20px 20px 18px;
+  }
+
+  .brandName {
+    max-width: 150px;
+    font-size: 0.61rem;
+    line-height: 1.5;
+  }
+
+  .navLinks {
+    gap: 14px;
+  }
+
+  .navLinks a {
+    font-size: 0.72rem;
+  }
+
+  .content {
+    padding: 75px 0;
+  }
+
+  .content h1 {
+    font-size: clamp(3.1rem, 12vw, 5rem);
+  }
+
+  .intro {
+    font-size: 0.95rem;
+  }
+
+  .bottomBar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .features {
+    gap: 12px 20px;
+  }
+
+  .features > div {
+    font-size: 0.67rem;
+  }
+
+  .hint {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaderCanvas {
+    display: none;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .navLinks a {
+    transition: none;
+  }
+}
