@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useChat } from "@ai-sdk/react";
 import type { AppUIMessage } from "@/lib/chat-types";
+import { getFriendlyChatError } from "@/lib/chat-errors";
 import { ProjectReadinessToolCard } from "./project-readiness-tool-card";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -40,6 +41,7 @@ export default function ChatInterface() {
   const {
     messages,
     sendMessage,
+    regenerate,
     status,
     stop,
     error,
@@ -50,6 +52,8 @@ export default function ChatInterface() {
   const [input, setInput] = useState("");
   const [restored, setRestored] = useState(false);
   const [showJump, setShowJump] = useState(false);
+  const [isRetrying, setIsRetrying] = useState(false);
+  const retryLockRef = useRef(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const followLatestRef = useRef(true);
@@ -154,6 +158,22 @@ export default function ChatInterface() {
     void sendMessage({ text });
   }
 
+  async function retryLastResponse() {
+    if (!error || isBusy || retryLockRef.current) return;
+
+    retryLockRef.current = true;
+    setIsRetrying(true);
+    clearError();
+
+    try {
+      await regenerate();
+    } catch (retryError) {
+      console.error("Chat retry failed:", retryError);
+    } finally {
+      retryLockRef.current = false;
+      setIsRetrying(false);
+    }
+  }
   function handleInputKeyDown(
     event: React.KeyboardEvent<HTMLTextAreaElement>
   ) {
@@ -358,9 +378,21 @@ export default function ChatInterface() {
           {error && (
             <div
               role="alert"
-              className="mb-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
             >
-              {error.message}
+              <p className="font-bold">Your response was interrupted.</p>
+              <p className="mt-1 text-xs leading-5">
+                {getFriendlyChatError(error)}
+              </p>
+              <button
+                type="button"
+                onClick={retryLastResponse}
+                disabled={isBusy || isRetrying}
+                className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-rose-700 px-4 py-2 text-xs font-bold text-white hover:bg-rose-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RotateCcw size={14} />
+                {isRetrying ? "Retrying…" : "Retry failed response"}
+              </button>
             </div>
           )}
 
@@ -420,4 +452,3 @@ export default function ChatInterface() {
     </main>
   );
 }
-

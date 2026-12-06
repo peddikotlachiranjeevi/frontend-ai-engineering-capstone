@@ -1,4 +1,4 @@
-﻿import { createAnthropic } from "@ai-sdk/anthropic";
+import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import {
   convertToModelMessages,
@@ -75,6 +75,27 @@ export async function POST(request: Request) {
     return Response.json(
       { error: "Your message must contain text and be under 8,000 characters." },
       { status: 400 }
+    );
+  }
+
+  const testScenario =
+    "fe08TestScenario" in body && typeof body.fe08TestScenario === "string"
+      ? body.fe08TestScenario
+      : "";
+
+  if (
+    process.env.NODE_ENV !== "production" &&
+    testScenario === "rate-limit"
+  ) {
+    return Response.json(
+      {
+        error: "RATE_LIMITED",
+        message: "The demo rate limit has been reached. Wait a moment, then retry your assessment.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": "10" },
+      }
     );
   }
 

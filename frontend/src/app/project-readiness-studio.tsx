@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import {
   Activity,
@@ -19,6 +19,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import type { AppUIMessage } from "@/lib/chat-types";
+import { getFriendlyChatError } from "@/lib/chat-errors";
 import { ProjectReadinessToolCard } from "./chat/project-readiness-tool-card";
 
 const initialSummary =
@@ -28,6 +29,7 @@ export default function ProjectReadinessStudio() {
   const {
     messages,
     sendMessage,
+    regenerate,
     status,
     stop,
     error,
@@ -43,6 +45,8 @@ export default function ProjectReadinessStudio() {
   const [hasPublicDeployment, setHasPublicDeployment] = useState(false);
 
   const isBusy = status === "submitted" || status === "streaming";
+  const [isRetrying, setIsRetrying] = useState(false);
+  const retryLock = useRef(false);
 
   const formIsValid =
     projectName.trim().length >= 2 &&
@@ -83,6 +87,33 @@ export default function ProjectReadinessStudio() {
 
     clearError();
     void sendMessage({ text: buildPrompt(true) });
+  }
+
+  async function retryLastResponse() {
+    if (!error || isBusy || retryLock.current) return;
+
+    retryLock.current = true;
+    setIsRetrying(true);
+    clearError();
+
+    try {
+      await regenerate();
+    } catch (retryError) {
+      console.error("Assessment retry failed:", retryError);
+    } finally {
+      retryLock.current = false;
+      setIsRetrying(false);
+    }
+  }
+
+  function handleRateLimitDemo() {
+    if (isBusy) return;
+
+    clearError();
+    void sendMessage(
+      { text: "Run the development rate-limit demonstration. Do not call the project tool." },
+      { body: { fe08TestScenario: "rate-limit" } }
+    );
   }
 
   function clearResults() {
@@ -433,7 +464,15 @@ export default function ProjectReadinessStudio() {
                   disabled={!formIsValid || isBusy}
                   className="min-h-10 w-full rounded-xl border border-rose-200 px-4 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Test the designed error state
+                  Test the tool error state
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRateLimitDemo}
+                  disabled={isBusy}
+                  className="min-h-10 w-full rounded-xl border border-amber-200 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Simulate a 429 rate limit
                 </button>
                 <p className="text-center text-[11px] leading-5 text-slate-400">
                   The error test deliberately asks the server tool to fail. It
@@ -470,14 +509,25 @@ export default function ProjectReadinessStudio() {
             {error && (
               <div
                 role="alert"
-                className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+                className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"
               >
-                <p className="font-bold">The AI request could not finish.</p>
-                <p className="mt-1 text-xs leading-5">{error.message}</p>
-                <p className="mt-2 text-xs">
-                  Check your model provider credits or API configuration, then
-                  try again.
+                <p className="font-bold">Your assessment was interrupted.</p>
+                <p className="mt-1 text-xs leading-5">
+                  {getFriendlyChatError(error)}
                 </p>
+                <button
+                  type="button"
+                  onClick={retryLastResponse}
+                  disabled={isBusy || isRetrying}
+                  className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-rose-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isRetrying ? (
+                    <LoaderCircle size={14} className="animate-spin" />
+                  ) : (
+                    <RefreshCcw size={14} />
+                  )}
+                  {isRetrying ? "Retrying…" : "Retry failed assessment"}
+                </button>
               </div>
             )}
 
@@ -540,22 +590,26 @@ export default function ProjectReadinessStudio() {
             )}
 
             {isBusy && (
-              <div
-                role="status"
-                aria-live="polite"
-                className="mt-5 flex items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-800"
-              >
-                <LoaderCircle size={17} className="animate-spin" />
-                <span className="flex-1">
-                  AI is reviewing the supplied project evidence…
-                </span>
-                <button
-                  type="button"
-                  onClick={stop}
-                  className="rounded-lg border border-violet-200 bg-white px-3 py-1.5 text-xs font-semibold text-violet-800 hover:bg-violet-100"
-                >
-                  Stop
-                </button>
+              <div role="status" aria-live="polite" aria-busy="true" className="mt-5">
+                <div className="flex items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-800">
+                  <LoaderCircle size={17} className="animate-spin" />
+                  <span className="flex-1">
+                    AI is reviewing the supplied project evidence…
+                  </span>
+                  <button
+                    type="button"
+                    onClick={stop}
+                    className="rounded-lg border border-violet-200 bg-white px-3 py-1.5 text-xs font-semibold text-violet-800 hover:bg-violet-100"
+                  >
+                    Stop
+                  </button>
+                </div>
+                <div aria-hidden="true" className="mt-4 animate-pulse space-y-3">
+                  <div className="h-16 rounded-xl bg-slate-100" />
+                  <div className="h-10 rounded-lg bg-slate-100" />
+                  <div className="h-10 rounded-lg bg-slate-100" />
+                  <div className="h-20 rounded-xl bg-slate-100" />
+                </div>
               </div>
             )}
 
@@ -636,7 +690,7 @@ export default function ProjectReadinessStudio() {
               <MessageSquareText size={14} /> Chat
             </a>
             <a
-              href="https://ExternalLink.com/peddikotlachiranjeevi"
+              href="https://github.com/peddikotlachiranjeevi"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-white"
@@ -650,5 +704,3 @@ export default function ProjectReadinessStudio() {
     </main>
   );
 }
-
-
