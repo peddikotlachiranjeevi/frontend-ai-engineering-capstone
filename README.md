@@ -82,3 +82,20 @@ Run component tests from `frontend` with `npm ci` and `npm run test:run`.
 Run browser tests with `npx playwright install chromium` and `npm run test:e2e`.
 
 The component tests mock the AI SDK chat hook. The Playwright test intercepts `/api/chat` and returns a mock UI message stream; no real AI provider or API key is used. GitHub Actions runs component tests, the Chromium browser test, and a production build on every push and pull request.
+## FE-AA2 - Your First 3D Experience
+
+Demo route: `/3d-experience`
+
+Built the Readiness Core, a procedural 3D scene using React Three Fiber, Three.js, and Drei. It includes orbit/touch controls, four material color presets, wireframe mode, and an energy-pulse animation.
+
+### Performance notes (FE-10 lens)
+
+- Observed local browser FPS sample: 60 FPS during the interactive scene test.
+- Production output contained 16 JavaScript chunks totalling 1,885.94 KB raw across the application. This is an app-wide emitted-chunk measurement, not the 3D route's initial transfer size.
+- The canvas is dynamically imported near the viewport, device pixel ratio is capped at 1.5, and the scene uses procedural geometry without external model or texture downloads.
+- Reduced-motion and detected low-power contexts receive a static SVG fallback with material controls.
+- A throttled mobile-device performance run has not yet been measured.
+
+### What I would add next
+
+I would capture route-specific network and GPU measurements on a throttled mobile device, and add a compressed GLB model only if a more detailed product scene is needed.
