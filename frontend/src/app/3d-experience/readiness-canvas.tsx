@@ -98,9 +98,10 @@ export default function ReadinessCanvas(props: Props) {
   return (
     <Canvas
       camera={{ position: [0, 0, 4.4], fov: 43 }}
-      dpr={[1, 1.5]}
+      frameloop={props.pulse ? "always" : "demand"}
+      dpr={[1, 1.25]}
       gl={{
-        antialias: true,
+        antialias: false,
         alpha: false,
         powerPreference: "low-power",
       }}

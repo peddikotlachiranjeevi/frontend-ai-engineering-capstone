@@ -144,7 +144,7 @@ export default function ProjectReadinessStudio() {
               <span className="block truncate text-sm font-bold tracking-tight">
                 Project Readiness Studio
               </span>
-              <span className="hidden text-[11px] text-slate-500 sm:block">
+              <span className="hidden text-[11px] text-slate-600 sm:block">
                 An AI-assisted engineering workspace
               </span>
             </span>
@@ -220,7 +220,7 @@ export default function ProjectReadinessStudio() {
                 <ClipboardCheck size={20} />
               </span>
               <p className="mt-5 text-2xl font-bold tracking-tight">5</p>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-slate-600">
                 Readiness checks
               </p>
             </div>
@@ -229,7 +229,7 @@ export default function ProjectReadinessStudio() {
                 <Activity size={20} />
               </span>
               <p className="mt-5 text-2xl font-bold tracking-tight">0–100</p>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
+              <p className="mt-1 text-xs leading-5 text-slate-600">
                 Transparent score
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function ProjectReadinessStudio() {
                 </span>
                 <div>
                   <p className="text-sm font-bold">Evidence-first evaluation</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
                     Scores are calculated from confirmed project details, not
                     invented claims.
                   </p>
@@ -263,7 +263,7 @@ export default function ProjectReadinessStudio() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
               Run a readiness assessment
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
               Add the facts you can confirm. The assessment will turn them into
               a score, evaluation checks, and recommended next actions.
             </p>
@@ -273,7 +273,7 @@ export default function ProjectReadinessStudio() {
             type="button"
             onClick={clearResults}
             disabled={isBusy || messages.length === 0}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-slate-500 transition hover:bg-white hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-slate-600 transition hover:bg-white hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <RefreshCcw size={14} /> Clear results
           </button>
@@ -290,7 +290,7 @@ export default function ProjectReadinessStudio() {
               </span>
               <div>
                 <h3 className="text-base font-bold">Project details</h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-600">
                   Tell us what has actually been completed.
                 </p>
               </div>
@@ -312,7 +312,7 @@ export default function ProjectReadinessStudio() {
                   minLength={2}
                   maxLength={60}
                   required
-                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
                   placeholder="e.g. Task Planner"
                 />
               </div>
@@ -325,7 +325,7 @@ export default function ProjectReadinessStudio() {
                   >
                     What does your project do?
                   </label>
-                  <span className="text-[11px] tabular-nums text-slate-400">
+                  <span className="text-[11px] tabular-nums text-slate-600">
                     {projectSummary.length}/500
                   </span>
                 </div>
@@ -338,10 +338,10 @@ export default function ProjectReadinessStudio() {
                   maxLength={500}
                   required
                   rows={4}
-                  className="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm leading-6 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  className="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm leading-6 outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
                   placeholder="Describe its purpose, main features, and intended users…"
                 />
-                <p className="mt-1.5 text-[11px] text-slate-400">
+                <p className="mt-1.5 text-[11px] text-slate-600">
                   Use 20–500 characters. Include only confirmed details.
                 </p>
               </div>
@@ -371,7 +371,7 @@ export default function ProjectReadinessStudio() {
                   }
                   className="w-full accent-violet-700"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400">
+                <div className="flex justify-between text-[10px] text-slate-600">
                   <span>0 complete</span>
                   <span>5 complete</span>
                 </div>
@@ -395,7 +395,7 @@ export default function ProjectReadinessStudio() {
                     <span className="block text-sm font-semibold text-slate-800">
                       Automated tests are in place
                     </span>
-                    <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                    <span className="mt-0.5 block text-xs leading-5 text-slate-600">
                       Important flows have repeatable automated checks.
                     </span>
                   </span>
@@ -412,7 +412,7 @@ export default function ProjectReadinessStudio() {
                     <span className="block text-sm font-semibold text-slate-800">
                       README documentation is available
                     </span>
-                    <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                    <span className="mt-0.5 block text-xs leading-5 text-slate-600">
                       Setup, architecture, and usage are documented.
                     </span>
                   </span>
@@ -431,7 +431,7 @@ export default function ProjectReadinessStudio() {
                     <span className="block text-sm font-semibold text-slate-800">
                       Public deployment is working
                     </span>
-                    <span className="mt-0.5 block text-xs leading-5 text-slate-500">
+                    <span className="mt-0.5 block text-xs leading-5 text-slate-600">
                       The application can be opened without signing in.
                     </span>
                   </span>
@@ -474,7 +474,7 @@ export default function ProjectReadinessStudio() {
                 >
                   Simulate a 429 rate limit
                 </button>
-                <p className="text-center text-[11px] leading-5 text-slate-400">
+                <p className="text-center text-[11px] leading-5 text-slate-600">
                   The error test deliberately asks the server tool to fail. It
                   does not change your project data.
                 </p>
@@ -496,12 +496,12 @@ export default function ProjectReadinessStudio() {
                   <h3 id="results-heading" className="text-base font-bold">
                     Assessment results
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-600">
                     Your report appears here.
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
                 Live output
               </span>
             </div>
@@ -539,7 +539,7 @@ export default function ProjectReadinessStudio() {
                 <h4 className="mt-5 text-lg font-bold text-slate-900">
                   Your report starts here
                 </h4>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">
                   Complete the project details and run an assessment. Your
                   score, evidence checks, and recommendations will appear in
                   this panel.
@@ -549,7 +549,7 @@ export default function ProjectReadinessStudio() {
                     (item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-500"
+                        className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600"
                       >
                         {item}
                       </span>
@@ -614,7 +614,7 @@ export default function ProjectReadinessStudio() {
             )}
 
             {!isBusy && messages.length > 0 && !error && (
-              <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-400">
+              <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-[11px] text-slate-600">
                 <CheckCircle2 size={13} className="text-emerald-600" />
                 Assessment activity is shown above.
               </div>
@@ -643,7 +643,7 @@ export default function ProjectReadinessStudio() {
                 <FileText size={19} />
               </span>
               <h3 className="mt-4 text-sm font-bold">01. Share evidence</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Describe the project and confirm what is complete. Unknown
                 items are not treated as successful.
               </p>
@@ -653,7 +653,7 @@ export default function ProjectReadinessStudio() {
                 <Bot size={19} />
               </span>
               <h3 className="mt-4 text-sm font-bold">02. Run the review</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 The AI selects a typed server-side tool. Zod validates the
                 inputs and the server calculates a consistent checklist score.
               </p>
@@ -663,7 +663,7 @@ export default function ProjectReadinessStudio() {
                 <Rocket size={19} />
               </span>
               <h3 className="mt-4 text-sm font-bold">03. Improve and ship</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Review the checks, work through recommendations, and reassess
                 when your project changes.
               </p>
@@ -678,7 +678,7 @@ export default function ProjectReadinessStudio() {
             <p className="text-sm font-bold text-white">
               Project Readiness Studio
             </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600">
               Built by Chiranjeevi Peddikotla · Frontend AI Engineering Capstone
             </p>
           </div>
@@ -697,7 +697,7 @@ export default function ProjectReadinessStudio() {
             >
               <ExternalLink size={14} /> ExternalLink
             </a>
-            <span className="text-slate-500">AI-assisted · Evidence-first</span>
+            <span className="text-slate-300">AI-assisted · Evidence-first</span>
           </div>
         </div>
       </footer>

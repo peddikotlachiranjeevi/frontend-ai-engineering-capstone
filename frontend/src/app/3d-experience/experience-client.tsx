@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import styles from "./page.module.css";
 
 type SceneProps = {
@@ -68,13 +68,13 @@ function StaticFallback({
 }
 
 export default function ReadinessExperienceClient() {
-  const stageRef = useRef<HTMLDivElement>(null);
+
   const [color, setColor] = useState(palettes[0].color);
   const [wireframe, setWireframe] = useState(false);
   const [pulse, setPulse] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [lowPower, setLowPower] = useState(false);
-  const [nearViewport, setNearViewport] = useState(false);
+  const [sceneRequested, setSceneRequested] = useState(false);
   const [fps, setFps] = useState(0);
 
   const useStaticPreview = reducedMotion || lowPower;
@@ -114,30 +114,6 @@ export default function ReadinessExperienceClient() {
     };
   }, []);
 
-  useEffect(() => {
-    if (useStaticPreview) return;
-
-    const element = stageRef.current;
-    if (!element) return;
-
-    if (!("IntersectionObserver" in window)) {
-      setNearViewport(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setNearViewport(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "180px", threshold: 0.01 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [useStaticPreview]);
 
   return (
     <section className={styles.experience} aria-label="Interactive Readiness Core">
@@ -150,10 +126,10 @@ export default function ReadinessExperienceClient() {
           <span className={styles.sceneIndex}>OBJECT 001</span>
         </div>
 
-        <div className={styles.stage} ref={stageRef}>
+        <div className={styles.stage}>
           {useStaticPreview ? (
             <StaticFallback color={color} wireframe={wireframe} />
-          ) : nearViewport ? (
+          ) : sceneRequested ? (
             <SceneCanvas
               color={color}
               wireframe={wireframe}
@@ -161,9 +137,14 @@ export default function ReadinessExperienceClient() {
               onFps={updateFps}
             />
           ) : (
-            <div className={styles.loading}>
-              3D scene loads when it enters view…
-            </div>
+            <button
+              type="button"
+              className={styles.sceneLoader}
+              onClick={() => setSceneRequested(true)}
+            >
+              <span>Interactive scene is ready when you are.</span>
+              <strong>Load 3D experience</strong>
+            </button>
           )}
 
           <div className={styles.stageCaption}>

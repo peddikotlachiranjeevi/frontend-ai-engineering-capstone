@@ -206,7 +206,7 @@ export default function ChatInterface() {
             <strong className="block text-sm font-bold tracking-tight">
               Frontend AI Assistant
             </strong>
-            <span className="mt-0.5 block text-xs text-slate-500">
+            <span className="mt-0.5 block text-xs text-slate-600">
               Streaming conversation
             </span>
           </span>
@@ -222,7 +222,7 @@ export default function ChatInterface() {
             disabled={isBusy || messages.length === 0}
             aria-label="Clear conversation"
             title="Clear conversation"
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Trash2 size={17} />
           </button>
@@ -237,7 +237,7 @@ export default function ChatInterface() {
       >
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 py-7 sm:px-7">
           {!restored && (
-            <div className="m-auto text-sm text-slate-500" role="status">
+            <div className="m-auto text-sm text-slate-600" role="status">
               Restoring your conversation…
             </div>
           )}
@@ -256,7 +256,7 @@ export default function ChatInterface() {
                 What can we explore today?
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-7 text-slate-500">
+              <p className="mt-4 max-w-md text-sm leading-7 text-slate-600">
                 Ask questions, explore ideas, or get help with your frontend
                 engineering work. Responses appear as they are generated.
               </p>
@@ -322,6 +322,9 @@ export default function ChatInterface() {
                       <p
                         key={`${message.id}-${index}`}
                         className="whitespace-pre-wrap break-words text-sm leading-7"
+                        aria-live={message.role === "assistant" ? "polite" : undefined}
+                        aria-atomic={message.role === "assistant" ? "false" : undefined}
+                        aria-relevant={message.role === "assistant" ? "additions text" : undefined}
                       >
                         {part.text}
                       </p>
@@ -349,7 +352,7 @@ export default function ChatInterface() {
                 <Bot size={17} />
               </span>
               <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-600">
                   Thinking
                 </span>
                 <span className="flex gap-1">
@@ -414,7 +417,7 @@ export default function ChatInterface() {
                 restored ? "Message your AI assistant…" : "Restoring chat…"
               }
               disabled={!restored}
-              className="max-h-32 min-h-11 min-w-0 flex-1 resize-y bg-transparent px-3 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 disabled:opacity-50"
+              className="max-h-32 min-h-11 min-w-0 flex-1 resize-y bg-transparent px-3 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-600 disabled:opacity-50"
             />
 
             {isBusy ? (
@@ -438,13 +441,13 @@ export default function ChatInterface() {
             )}
           </form>
 
-          <div className="mt-3 flex items-center justify-between gap-3 px-1 text-[11px] text-slate-400">
+          <div className="mt-3 flex items-center justify-between gap-3 px-1 text-[11px] text-slate-600">
             <span>Enter to send · Shift + Enter for a new line</span>
             <span className="flex items-center gap-1">
               <Check size={12} /> Conversation saved in this browser
             </span>
           </div>
-          <p className="mt-2 text-center text-[10px] text-slate-400">
+          <p className="mt-2 text-center text-[10px] text-slate-600">
             AI responses may contain mistakes. Verify important information.
           </p>
         </div>
