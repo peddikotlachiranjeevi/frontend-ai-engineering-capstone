@@ -74,3 +74,11 @@ Demo route: `/button-brain`
 The reusable stateful action button demonstrates idle, hover/focus, loading, success, error, and disabled states. The demo includes repeatable success and failure triggers.
 
 Motion choices: hover and press use a 180ms cubic-bezier transform; label and state-color changes use 220ms opacity transitions; the loading ring rotates over 800ms; error feedback uses one 320ms shake. Terminal feedback remains visible for 1.55 seconds before returning to idle. The button keeps a stable footprint and avoids width/layout animation. Under `prefers-reduced-motion`, movement and rotation are removed while state labels, status colors, and accessible announcements remain.
+## FE-09 - Testing pass
+
+The frontend uses Vitest, React Testing Library, and Playwright.
+
+Run component tests from `frontend` with `npm ci` and `npm run test:run`.
+Run browser tests with `npx playwright install chromium` and `npm run test:e2e`.
+
+The component tests mock the AI SDK chat hook. The Playwright test intercepts `/api/chat` and returns a mock UI message stream; no real AI provider or API key is used. GitHub Actions runs component tests, the Chromium browser test, and a production build on every push and pull request.
