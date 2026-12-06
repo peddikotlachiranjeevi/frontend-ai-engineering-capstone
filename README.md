@@ -1,101 +1,207 @@
-﻿# Frontend AI Engineering Capstone
+﻿# Project Readiness Studio
 
-This repository is a frontend engineering capstone. It is the working home for a typed, component-based web application. The repository is in early setup: it currently contains project documentation, an MIT license, and ignore rules prepared for a Next.js workflow. Application source has not been added.
+An AI-assisted frontend engineering workspace for reviewing project delivery readiness, exploring frontend engineering questions, and demonstrating interaction, 3D, and shader experiments.
 
-## Technology stack
+**Production:** https://chiru-fe-aa3-signature-shader.netlify.app  
+**GitHub:** https://github.com/peddikotlachiranjeevi/frontend-ai-engineering-capstone
 
-The stack below is the planned application stack, recorded in the project instructions. These tools are not installed in the repository yet.
+## Live demos
 
-| Technology | Role |
+| Route | What to explore |
 | --- | --- |
-| Next.js (App Router) | Application framework, routing, and rendering |
-| React | User interface built from functional components |
-| TypeScript | Application code with strict type checking |
-| Tailwind CSS | Utility-first styling and responsive layout |
-| npm | Package installation and scripts |
+| [`/`](https://chiru-fe-aa3-signature-shader.netlify.app/) | Project Readiness Studio: structured assessment form, AI-generated guidance, and a deterministic readiness score card |
+| [`/chat`](https://chiru-fe-aa3-signature-shader.netlify.app/chat) | Streaming AI assistant with local conversation history, retry, stop, and error states |
+| [`/button-brain`](https://chiru-fe-aa3-signature-shader.netlify.app/button-brain) | Accessible button lifecycle: idle, hover/focus, loading, success, error, and disabled |
+| [`/3d-experience`](https://chiru-fe-aa3-signature-shader.netlify.app/3d-experience) | Interactive 3D readiness core with material controls, touch/orbit interaction, and reduced-motion fallback |
+| [`/signature-hero`](https://chiru-fe-aa3-signature-shader.netlify.app/signature-hero) | Fullscreen custom GLSL/WebGL shader with time, resolution, and pointer uniforms |
 
-Server Components are the default. Client Components are reserved for browser-side interactivity.
+## Screenshots
 
-## Project status
+Capture the live-page screenshots into `frontend/screenshots/` with the commands in [Verification](#verification), then commit the image files.
 
-**Early setup.** The repository has been initialized. Application development has not started.
+| Project Studio | Streaming AI Chat |
+| --- | --- |
+| ![Project Readiness Studio](frontend/screenshots/home.png) | ![Streaming AI Chat](frontend/screenshots/chat.png) |
+| Button Brain | 3D Readiness Core |
+| ![Button Brain](frontend/screenshots/button-brain.png) | ![3D Readiness Core](frontend/screenshots/3d-experience.png) |
 
-Present today:
+### Signature Shader Hero
 
-- Project documentation (`README.md`, `CLAUDE.md`)
-- MIT license
-- `.gitignore` covering dependencies, Next.js build output, environment files, coverage, logs, and editor files
+![Signature Shader Hero](frontend/screenshots/signature-hero.png)
 
-Still ahead:
+## Technology
 
-- Next.js application scaffold (`package.json` and source files are not in the repository)
-- Installed dependencies
-- Pages, components, and product features
-- Setup and run instructions (these will be added once the application exists)
+- Next.js 16 App Router, React 19, and TypeScript
+- Tailwind CSS 4 for the primary application styling
+- AI SDK streaming with OpenRouter (OpenAI-compatible endpoint) or Anthropic
+- Zod schemas for the project-readiness tool input and output
+- Three.js and React Three Fiber for the interactive 3D experience
+- Native WebGL and GLSL for the fullscreen shader; no shader framework is required
+- Vitest, React Testing Library, and Playwright for automated checks
+- Netlify Functions/Next.js Runtime for production hosting
 
-## FE-07 – Tool Results and Structured Output
+## Run locally
 
-### Server tool: `scoreProjectReadiness`
+### Prerequisites
 
-**Definition:** `frontend/src/lib/tools/project-readiness.ts`
+- Node.js 24 (see `frontend/.node-version`)
+- npm bundled with Node.js
+- Git
 
-**Schema:** `frontend/src/lib/tools/project-readiness-schema.ts`
+### Install
 
-**Purpose:** Evaluate a software project's delivery readiness using a transparent checklist.
+```powershell
+git clone https://github.com/peddikotlachiranjeevi/frontend-ai-engineering-capstone.git
+cd frontend-ai-engineering-capstone/frontend
+npm.cmd ci
+Copy-Item .env.example .env.local
+```
 
-**Input contract (Zod):**
-- `projectName`: string, 2–60 characters.
-- `projectSummary`: string, 20–500 characters.
-- `completedMilestones`: integer from 0 to 5.
-- `hasAutomatedTests`: boolean.
-- `hasReadme`: boolean.
-- `hasPublicDeployment`: boolean.
-- `simulateFailure`: optional boolean, used only for the deliberate error demonstration.
+Open `frontend/.env.local` and add at least one AI provider key. Then start the app:
 
-**Return shape:**
-- `projectName`: evaluated project name.
-- `score`: integer from 0 to 100.
-- `readiness`: Ready for review, Nearly ready, or Needs more work.
-- `summary`: explanation of the checklist score.
-- `checks`: named checks with passed or attention status and details.
-- `recommendations`: actionable next steps.
+```powershell
+npm.cmd run dev
+```
 
-**Execution:** The server validates the tool input with Zod, calculates a deterministic checklist score, validates the result, and returns structured data. The score is an estimate based on supplied evidence, not a code audit.
+Open http://localhost:3000.
 
-**UI lifecycle:** The chat renders `input-streaming`, `input-available`, `output-available`, and `output-error` as separate visual states. Successful output is rendered as a project readiness score card. Failed execution displays a dedicated error state.
+### Environment variables
 
-**Error testing:** Set `simulateFailure` to true only when explicitly testing the designed tool failure state.
+All provider keys are server-only. Do not add a `NEXT_PUBLIC_` prefix to a secret and do not commit `.env.local`.
 
+| Variable | Required | Purpose / default |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | One provider key required | Server-side OpenRouter key. Preferred when both providers are configured. |
+| `OPENROUTER_MODEL` | No | OpenRouter model identifier; defaults to `openrouter/free`. |
+| `ANTHROPIC_API_KEY` | One provider key required | Server-side Anthropic key; used when the OpenRouter key is absent. |
+| `ANTHROPIC_MODEL` | No | Anthropic model identifier; defaults to `claude-sonnet-5-5`. |
+| `NEXT_PUBLIC_SITE_URL` | No | Public URL sent as provider request metadata; defaults to the production Netlify URL in the chat handler. This is not a secret. |
 
-## FE-AA1 - Buttons with a Brain
+The chat handler checks `OPENROUTER_API_KEY` first and falls back to `ANTHROPIC_API_KEY`. No provider key is required to run the UI or the mocked Playwright chat test, but a key is required for real AI responses.
 
-Demo route: `/button-brain`
+## Architecture overview
 
-The reusable stateful action button demonstrates idle, hover/focus, loading, success, error, and disabled states. The demo includes repeatable success and failure triggers.
+```text
+Browser
+  Next.js App Router pages and client components
+  Project Readiness Studio / Chat / Button Brain / 3D / Shader Hero
+        |
+        | POST /api/chat (AI SDK UI message stream)
+        v
+Next.js Route Handler: src/app/api/chat/route.ts
+  Request validation + input limits + per-instance IP request limiter
+  Provider selection (OpenRouter first, otherwise Anthropic)
+  streamText + bounded tool steps + abort handling
+        |
+        +---- scoreProjectReadiness tool
+        |       Zod input/output validation
+        |       deterministic checklist score and recommendations
+        |
+        +---- external AI provider
 
-Motion choices: hover and press use a 180ms cubic-bezier transform; label and state-color changes use 220ms opacity transitions; the loading ring rotates over 800ms; error feedback uses one 320ms shake. Terminal feedback remains visible for 1.55 seconds before returning to idle. The button keeps a stable footprint and avoids width/layout animation. Under `prefers-reduced-motion`, movement and rotation are removed while state labels, status colors, and accessible announcements remain.
-## FE-09 - Testing pass
+Browser storage
+  Chat conversation saved in localStorage (per browser; no account/database)
+```
 
-The frontend uses Vitest, React Testing Library, and Playwright.
+### Main request flow
 
-Run component tests from `frontend` with `npm ci` and `npm run test:run`.
-Run browser tests with `npx playwright install chromium` and `npm run test:e2e`.
+1. The browser sends the conversation to `/api/chat` using the AI SDK.
+2. The server validates the message array, latest prompt, conversation text size, and request body size.
+3. A best-effort per-IP request limiter rejects excessive requests before a provider call.
+4. The route selects OpenRouter or Anthropic and streams the response to the browser.
+5. When the request asks for a readiness review, the model can call `scoreProjectReadiness`.
+6. The server-side tool validates input with Zod and computes a transparent checklist score. It is not a source-code audit and does not verify claims independently.
 
-The component tests mock the AI SDK chat hook. The Playwright test intercepts `/api/chat` and returns a mock UI message stream; no real AI provider or API key is used. GitHub Actions runs component tests, the Chromium browser test, and a production build on every push and pull request.
-## FE-AA2 - Your First 3D Experience
+## Production safety and limits
 
-Demo route: `/3d-experience`
+The streaming route includes these safeguards:
 
-Built the Readiness Core, a procedural 3D scene using React Three Fiber, Three.js, and Drei. It includes orbit/touch controls, four material color presets, wireframe mode, and an energy-pulse animation.
+- Maximum JSON request body: 128 KiB when a `Content-Length` header is present
+- Maximum conversation size: 40 messages and 32,000 combined text characters
+- Maximum latest user message: 4,000 characters (also enforced in the chat textarea)
+- Best-effort limit: 10 accepted requests per IP in a 10-minute window per warm serverless instance
+- Maximum generated output: 1,200 tokens
+- Tool execution stops after 4 steps
+- Next.js route declares `maxDuration = 30` seconds
+- The route honours the request abort signal so a stopped client can cancel generation
 
-### Performance notes (FE-10 lens)
+**Rate-limit limitation:** the in-memory request counter is instance-local. Serverless cold starts and multiple instances do not share one global counter, so it is a useful demo-level abuse barrier, not a complete distributed quota system. For a high-traffic or paid public product, replace it with a shared Redis/Upstash limiter or an edge-level per-route rule and set provider-side spend limits. Input and output caps remain active independently.
 
-- Observed local browser FPS sample: 60 FPS during the interactive scene test.
-- Production output contained 16 JavaScript chunks totalling 1,885.94 KB raw across the application. This is an app-wide emitted-chunk measurement, not the 3D route's initial transfer size.
-- The canvas is dynamically imported near the viewport, device pixel ratio is capped at 1.5, and the scene uses procedural geometry without external model or texture downloads.
-- Reduced-motion and detected low-power contexts receive a static SVG fallback with material controls.
-- A throttled mobile-device performance run has not yet been measured.
+## Verification
 
-### What I would add next
+Run from `frontend/`:
 
-I would capture route-specific network and GPU measurements on a throttled mobile device, and add a compressed GLB model only if a more detailed product scene is needed.
+```powershell
+npm.cmd run build
+npm.cmd run test:run
+npm.cmd run test:e2e
+```
+
+The existing Playwright config runs the Chromium end-to-end suite with provider keys blanked so the test does not spend AI credits. To run the same E2E suite with browser-engine coverage:
+
+```powershell
+npx.cmd playwright install chromium firefox webkit
+npx.cmd playwright test --config=playwright.cross-browser.config.ts
+```
+
+The cross-browser config covers Chromium, Firefox, desktop WebKit (Safari engine), and iPhone-sized WebKit emulation. WebKit emulation is not a substitute for a final check on a physical iPhone/iPad running mobile Safari. That hardware check should be recorded separately when a real iOS device is available.
+
+### Capture production screenshots
+
+Run from `frontend/` after the production deployment is live:
+
+```powershell
+New-Item -ItemType Directory -Force .\screenshots | Out-Null
+npx.cmd playwright install chromium
+npx.cmd playwright screenshot --browser chromium --viewport-size "1440,1000" --full-page https://chiru-fe-aa3-signature-shader.netlify.app/ .\screenshots\home.png
+npx.cmd playwright screenshot --browser chromium --viewport-size "1440,1000" --full-page https://chiru-fe-aa3-signature-shader.netlify.app/chat .\screenshots\chat.png
+npx.cmd playwright screenshot --browser chromium --viewport-size "1440,1000" --full-page https://chiru-fe-aa3-signature-shader.netlify.app/button-brain .\screenshots\button-brain.png
+npx.cmd playwright screenshot --browser chromium --viewport-size "1440,1000" --full-page https://chiru-fe-aa3-signature-shader.netlify.app/3d-experience .\screenshots\3d-experience.png
+npx.cmd playwright screenshot --browser chromium --viewport-size "1440,1000" --full-page https://chiru-fe-aa3-signature-shader.netlify.app/signature-hero .\screenshots\signature-hero.png
+```
+
+The screenshots above are documentation assets, not automated accessibility evidence. See `frontend/audit-reports/` for the FE-10 Lighthouse reports if present in the checkout.
+
+## Deployment (Netlify)
+
+The production site is linked to this local workspace through the ignored `frontend/.netlify/` folder. The app is deployed manually with the Netlify CLI; this site was not set up for Git-connected auto-deploys.
+
+From `frontend/`:
+
+```powershell
+npx.cmd netlify-cli login
+npx.cmd netlify-cli link
+npx.cmd netlify-cli env:import .env.local
+npx.cmd netlify-cli deploy --prod
+```
+
+Import only a project-specific `.env.local` file. Netlify does not automatically read local `.env` files during a cloud build; import the required values into the site's environment settings first. Environment changes require another build and deploy.
+
+## Engineering decisions
+
+- **Server-side provider keys:** the browser only calls the app route; provider credentials are read by server code and never bundled into client JavaScript.
+- **Explainable readiness score:** a Zod-validated checklist tool computes a deterministic estimate from supplied milestones, tests, README, deployment, and project-summary evidence. The UI explains that it is not a code audit.
+- **Bounded AI work:** input limits, output-token limits, a tool-step ceiling, abort support, and a best-effort request limiter reduce unnecessary provider usage.
+- **No database for chat:** conversation history is stored in localStorage for this browser. It is not synced between devices or users.
+- **Progressive graphics:** the 3D experience is lazy-loaded and has a reduced-motion/low-power fallback. The shader caps DPR at 1.5, pauses when the tab is hidden, responds to pointer position, and retains a static gradient fallback when WebGL or motion is unavailable.
+- **Native GLSL:** the shader uses a small WebGL program and uniforms (`u_time`, `u_resolution`, `u_mouse`) rather than a heavy shader dependency.
+
+## How AI tools were used
+
+ChatGPT was used during development to propose implementation steps, draft and refine React/TypeScript components, explore the native WebGL/GLSL shader structure, debug Next.js build and type errors, draft test scenarios and verification commands, and organize the project documentation. Generated code was treated as a starting point: changes were reviewed and adjusted against the actual repository, Windows PowerShell output, successful production builds, and browser behavior. No claim is made that an AI coding agent independently tested or approved the release.
+
+The application's runtime assistant is a separate AI use. The browser calls a server-side Next.js route, which selects OpenRouter or Anthropic and exposes a Zod-validated `scoreProjectReadiness` tool to the model. Provider keys stay on the server. The readiness tool computes a deterministic score from the submitted evidence; it does not let the model invent completed milestones or independently inspect a repository.
+
+Human ownership included choosing the product scope and visual direction, checking generated code, validating route and schema contracts, reviewing API-key boundaries, running builds and tests, checking browser behavior, and deciding which suggestions were safe to keep. The final score is explicitly labelled as a checklist estimate, not a code audit.
+
+## Known limitations
+
+- The in-memory rate limiter is not globally shared between serverless instances.
+- Physical mobile Safari remains unverified. The Playwright iPhone/WebKit project is an emulation check, not a test on a real iPhone or iPad.
+- The readiness score is a checklist estimate, not an automated repository/code review.
+- AI responses can be wrong; verify important technical and operational advice.
+- The chat has no user authentication or shared server-side conversation database.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useChat } from "@ai-sdk/react";
 import type { AppUIMessage } from "@/lib/chat-types";
@@ -238,7 +238,7 @@ export default function ChatInterface() {
         <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 py-7 sm:px-7">
           {!restored && (
             <div className="m-auto text-sm text-slate-600" role="status">
-              Restoring your conversation…
+              Restoring your conversationâ€¦
             </div>
           )}
 
@@ -394,7 +394,7 @@ export default function ChatInterface() {
                 className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-rose-700 px-4 py-2 text-xs font-bold text-white hover:bg-rose-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RotateCcw size={14} />
-                {isRetrying ? "Retrying…" : "Retry failed response"}
+                {isRetrying ? "Retryingâ€¦" : "Retry failed response"}
               </button>
             </div>
           )}
@@ -412,9 +412,10 @@ export default function ChatInterface() {
               rows={1}
               value={input}
               onChange={(event) => setInput(event.target.value)}
+              maxLength={4000}
               onKeyDown={handleInputKeyDown}
               placeholder={
-                restored ? "Message your AI assistant…" : "Restoring chat…"
+                restored ? "Message your AI assistantâ€¦" : "Restoring chatâ€¦"
               }
               disabled={!restored}
               className="max-h-32 min-h-11 min-w-0 flex-1 resize-y bg-transparent px-3 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-600 disabled:opacity-50"
@@ -442,7 +443,7 @@ export default function ChatInterface() {
           </form>
 
           <div className="mt-3 flex items-center justify-between gap-3 px-1 text-[11px] text-slate-600">
-            <span>Enter to send · Shift + Enter for a new line</span>
+            <span>Enter to send Â· Shift + Enter for a new line</span>
             <span className="flex items-center gap-1">
               <Check size={12} /> Conversation saved in this browser
             </span>
@@ -455,3 +456,4 @@ export default function ChatInterface() {
     </main>
   );
 }
+
